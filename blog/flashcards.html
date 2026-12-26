@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E2A47'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23F2A541' stroke-width='3'/%3E%3Ctext x='32' y='40' font-family='JetBrains Mono, monospace' font-size='24' font-weight='700' fill='%23F2A541' text-anchor='middle'%3EMD%3C/text%3E%3C/svg%3E">
 <title>فلش کارت — بلاگ محمدسجاد دباغ</title>
-<meta name="description" content="فلش کارت‌های مرور کتاب System Design Interview؛ هر بار یک کارت تصادفی، یک سؤال چهارگزینه‌ای و توضیح پاسخ.">
+<meta name="description" content="فلش کارت‌های مرور کتاب‌های System Design Interview و Designing Data-Intensive Applications؛ هر بار یک کارت تصادفی، یک سؤال چهارگزینه‌ای و توضیح پاسخ.">
 <meta name="author" content="محمدسجاد دباغ">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mdabagh.github.io/blog/flashcards.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="بلاگ محمدسجاد دباغ">
 <meta property="og:title" content="فلش کارت — بلاگ محمدسجاد دباغ">
-<meta property="og:description" content="مرور کتاب System Design Interview با فلش کارت و سؤال چهارگزینه‌ای.">
+<meta property="og:description" content="مرور کتاب‌های طراحی سیستم با فلش کارت و سؤال چهارگزینه‌ای.">
 <meta property="og:url" content="https://mdabagh.github.io/blog/flashcards.html">
 <meta property="og:locale" content="fa_IR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -190,6 +190,7 @@
         <li><a href="index.html#books-section">کتاب‌ها</a></li>
         <li><a href="index.html#articles-section">مقالات</a></li>
         <li><a href="index.html#til-section">یادداشت‌ها</a></li>
+        <li><a href="index.html#cheatsheets-section">چیت شیت</a></li>
         <li><a href="flashcards.html">فلش کارت</a></li>
         <li><a href="https://mdabagh.github.io" class="nav-cta">مشاهده رزومه</a></li>
       </ul>
@@ -269,18 +270,22 @@ class Flashcards {
     let slugs = index?.files || [];
     if (params.get('deck')) slugs = slugs.filter(s => s === params.get('deck'));
 
-    const decks = (await Promise.all(slugs.map(s => this.loadJson(`flashcards/${s}.json`)))).filter(Boolean);
-    for (const deck of decks) {
+    const loaded = await Promise.all(slugs.map(s => this.loadJson(`flashcards/${s}.json`)));
+    const decks = loaded.filter(Boolean);
+    this.multiDeck = decks.length > 1;
+    loaded.forEach((deck, i) => {
+      if (!deck) return;
       const chapters = deck.chapters || {};
       for (const card of deck.cards || []) {
         this.cards.push({
           ...card,
           deck,
+          key: `${slugs[i]}/${card.id}`,
           chapterTitle: chapters[card.chapter]?.title || card.chapter,
           sourceUrl: deck.book ? `post.html?cat=books&slug=${deck.book}/${card.chapter}` : null
         });
       }
-    }
+    });
 
     const meta = document.getElementById('deckMeta');
     meta.textContent = decks.map(d => d.title).join(' · ') + ` — ${this.toPersianNumber(this.cards.length)} کارت`;
@@ -291,10 +296,10 @@ class Flashcards {
     const recent = this.storage('flashcards:recent') || [];
     const memory = Math.min(recent.length, Math.floor(this.cards.length / 2));
     const avoid = new Set(recent.slice(-memory));
-    const pool = this.cards.filter(c => !avoid.has(c.id));
+    const pool = this.cards.filter(c => !avoid.has(c.key));
     const list = pool.length ? pool : this.cards;
     const card = list[Math.floor(Math.random() * list.length)];
-    this.storage('flashcards:recent', [...recent, card.id].slice(-50));
+    this.storage('flashcards:recent', [...recent, card.key].slice(-50));
     return card;
   }
 
@@ -311,7 +316,7 @@ class Flashcards {
     return `
       <div class="card-meta">
         <span class="badge">${this.escape(card.chapterTitle)}</span>
-        <span class="card-num">${this.escape(card.id)}</span>
+        <span class="card-num">${this.multiDeck ? this.escape(card.deck.title) + ' · ' : ''}${this.escape(card.id)}</span>
       </div>`;
   }
 

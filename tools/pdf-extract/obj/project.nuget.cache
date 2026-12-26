@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "dgSpecHash": "IxVGUp0d0Fo=",
+  "success": true,
+  "projectFilePath": "F:\\03-Private-Sajad\\mdabagh.github.io\\tools\\pdf-extract\\pdf-extract.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore\\2.0.1\\mupdfcore.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.linux-arm64\\2.0.1\\mupdfcore.nativeassets.linux-arm64.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.linux-musl-arm64\\2.0.1\\mupdfcore.nativeassets.linux-musl-arm64.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.linux-musl-x64\\2.0.1\\mupdfcore.nativeassets.linux-musl-x64.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.linux-x64\\2.0.1\\mupdfcore.nativeassets.linux-x64.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.mac-arm64\\2.0.1\\mupdfcore.nativeassets.mac-arm64.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.mac-x64\\2.0.1\\mupdfcore.nativeassets.mac-x64.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.win-arm64\\2.0.1\\mupdfcore.nativeassets.win-arm64.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.win-x64\\2.0.1\\mupdfcore.nativeassets.win-x64.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\mupdfcore.nativeassets.win-x86\\2.0.1\\mupdfcore.nativeassets.win-x86.2.0.1.nupkg.sha512",
+    "C:\\Users\\MrDabagh\\.nuget\\packages\\pdfpig\\0.1.16\\pdfpig.0.1.16.nupkg.sha512"
+  ],
+  "logs": []
+}

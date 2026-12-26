@@ -278,15 +278,10 @@
       <div>
         <h2 class="section-title">فلش کارت</h2>
       </div>
+      <div class="sheet-meta" id="flashcardsCount">۰ مورد</div>
     </div>
-    <div class="proj-grid">
-      <a class="proj-card reveal" href="flashcards.html?deck=design-system">
-        <span class="proj-num">۰۱</span>
-        <span class="badge">System Design Interview</span>
-        <h3>مرور کتاب System Design Interview</h3>
-        <p>با هر بار باز کردن صفحه، یک کارت تصادفی از فصل‌های کتاب را بخوانید، به سؤال چهارگزینه‌ای جواب بدهید و نتیجه را همراه با توضیح ببینید.</p>
-        <span class="read-link">شروع مرور ←</span>
-      </a>
+    <div class="proj-grid" id="flashcardsGrid">
+      <div class="loading">بارگذاری فلش کارت‌ها</div>
     </div>
   </div>
 </section>
@@ -303,6 +298,7 @@ class BlogManager {
     this.articles = [];
     this.til = [];
     this.cheatsheets = [];
+    this.flashcards = [];
   }
 
   toPersianNumber(num) {
@@ -439,6 +435,21 @@ class BlogManager {
     return this.cheatsheets;
   }
 
+  // Load flashcard decks: flashcards/index.json lists slugs, each deck is flashcards/<slug>.json
+  async loadFlashcards() {
+    const files = await this.scanDirectory('flashcards');
+    const decks = await Promise.all(files.map(slug => this.loadJson(`flashcards/${slug}.json`)));
+    this.flashcards = files.map((slug, i) => decks[i] && {
+      slug,
+      title: decks[i].title || slug,
+      summary: decks[i].summary || '',
+      cards: (decks[i].cards || []).length,
+      chapters: Object.keys(decks[i].chapters || {}).length,
+      url: `flashcards.html?deck=${slug}`
+    }).filter(Boolean);
+    return this.flashcards;
+  }
+
   renderBooks() {
     const grid = document.getElementById('booksGrid');
     const count = document.getElementById('booksCount');
@@ -540,6 +551,34 @@ class BlogManager {
     this.initReveal();
   }
 
+  renderFlashcards() {
+    const grid = document.getElementById('flashcardsGrid');
+    const count = document.getElementById('flashcardsCount');
+    if (!grid) return;
+
+    if (this.flashcards.length === 0) {
+      grid.innerHTML = '<div class="error" style="grid-column:1/-1;">فلش کارتی یافت نشد</div>';
+      return;
+    }
+
+    count.textContent = `${this.toPersianNumber(this.flashcards.length)} مورد`;
+
+    grid.innerHTML = this.flashcards.map((deck, i) => `
+      <a class="proj-card reveal" href="${deck.url}">
+        <span class="proj-num">${this.toPersianNumber(i + 1).padStart(2, '۰')}</span>
+        <span class="badges">
+          <span class="badge">${this.toPersianNumber(deck.cards)} کارت</span>
+          <span class="badge">${this.toPersianNumber(deck.chapters)} فصل</span>
+        </span>
+        <h3>مرور کتاب ${deck.title}</h3>
+        <p>${deck.summary || 'با هر بار باز کردن صفحه، یک کارت تصادفی از فصل‌های کتاب را بخوانید، به سؤال چهارگزینه‌ای جواب بدهید و نتیجه را همراه با توضیح ببینید.'}</p>
+        <span class="read-link">شروع مرور ←</span>
+      </a>
+    `).join('');
+
+    this.initReveal();
+  }
+
   initReveal() {
     const revealEls = document.querySelectorAll('.reveal:not(.in)');
     const io = new IntersectionObserver((entries) => {
@@ -558,13 +597,15 @@ class BlogManager {
       this.loadBooks(),
       this.loadArticles(),
       this.loadTil(),
-      this.loadCheatsheets()
+      this.loadCheatsheets(),
+      this.loadFlashcards()
     ]);
 
     this.renderBooks();
     this.renderArticles();
     this.renderTil();
     this.renderCheatsheets();
+    this.renderFlashcards();
   }
 }
 

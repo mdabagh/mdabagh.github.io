@@ -377,26 +377,30 @@ class CheatSheet {
       </table></div>${this.note(b)}`;
   }
 
+  // scale: "latency" (log + ns/µs/ms colours, values in ns) | "log" | "linear".
+  // Default: log when values span more than 20×, otherwise linear from zero.
   bars(b) {
-    const logs = b.items.map(i => Math.log10(i.v));
-    const min = Math.min(...logs), max = Math.max(...logs);
-    // colour by order of magnitude bucket: ns / µs / ms
-    const band = v => v < 1000 ? ['#3F8F86', 'ns'] : v < 1e6 ? ['#2C5580', 'µs'] : ['#C97F1E', 'ms'];
-    const rows = b.items.map((i, k) => {
-      const w = 6 + ((logs[k] - min) / (max - min || 1)) * 94;
-      const [c] = band(i.v);
-      return `<div class="bar-row unit">
+    const vals = b.items.map(i => i.v);
+    const max = Math.max(...vals), min = Math.min(...vals);
+    const scale = b.scale || (max / (min || 1) > 20 ? 'log' : 'linear');
+    const latency = scale === 'latency';
+    const log = latency || scale === 'log';
+    const lmin = Math.log10(min), lmax = Math.log10(max);
+    const width = v => log
+      ? 6 + ((Math.log10(v) - lmin) / (lmax - lmin || 1)) * 94
+      : (v / max) * 100;
+    const band = v => v < 1000 ? '#3F8F86' : v < 1e6 ? '#2C5580' : '#C97F1E';
+    const rows = b.items.map(i => `<div class="bar-row unit">
         <span class="bl" title="${this.esc(i.l)}">${this.esc(i.l)}</span>
-        <span class="track"><span class="fill" style="width:${w.toFixed(1)}%; background:${c}"></span></span>
+        <span class="track"><span class="fill" style="width:${width(i.v).toFixed(1)}%; background:${latency ? band(i.v) : '#2C5580'}"></span></span>
         <span class="bv">${this.esc(i.d)}</span>
-      </div>`;
-    }).join('');
-    const legend = `<div class="bar-legend">
+      </div>`).join('');
+    const legend = latency ? `<div class="bar-legend">
       <span><i style="background:#3F8F86"></i>نانوثانیه (حافظه و CPU)</span>
       <span><i style="background:#2C5580"></i>میکروثانیه (شبکه‌ی داخلی)</span>
       <span><i style="background:#C97F1E"></i>میلی‌ثانیه (دیسک و راه دور)</span>
-    </div>`;
-    return `${this.title(b, 'LOG SCALE')}<div class="bars">${rows}</div>${legend}${this.note(b)}`;
+    </div>` : '';
+    return `${this.title(b, log ? 'LOG SCALE' : 'CHART')}<div class="bars">${rows}</div>${legend}${this.note(b)}`;
   }
 
   ring(b) {
