@@ -20,7 +20,9 @@ if (engine is null)
     return 1;
 }
 
-var files = Directory.GetFiles(inputDir, pattern).OrderBy(f => f).ToArray();
+var files = Directory.GetFiles(inputDir, pattern)
+    .Where(f => !Path.GetFileName(f).Contains("-img"))
+    .OrderBy(f => f).ToArray();
 Console.WriteLine($"OCR engine: {engine.RecognizerLanguage?.LanguageTag}; files: {files.Length}");
 
 int i = 0;
