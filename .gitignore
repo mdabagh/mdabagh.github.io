@@ -1,0 +1,7 @@
+# Build outputs
+tools/*/bin/
+tools/*/obj/
+tools/*/out/
+
+# Full-page renders are never committed — only cropped referenced figures (fig-*.png)
+blog/books/*/images/page*.png
