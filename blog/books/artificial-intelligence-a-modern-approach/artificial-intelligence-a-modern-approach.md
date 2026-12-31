@@ -1,14 +1,35 @@
-> **راهنمای مطالعه**
->
-> این فایل ترجمهٔ کامل فارسی کتاب *Artificial Intelligence: A Modern Approach* است و تمام 1166 صفحهٔ آن به همراه تصاویر مربوطه در یک فایل آمده است. نمادها، فرمول‌ها، کدها و نام ابزارها عیناً حفظ شده‌اند.
+اثر استوارت راسل و پیتر نورویگ، ترجمهٔ فارسی [علی رستمی](https://github.com/alirostami01/aima-4e-persian).
 
----
+[PDF فارسی](books/artificial-intelligence-a-modern-approach/pdf/aima-4e-persian.pdf) · [PDF انگلیسی](books/artificial-intelligence-a-modern-approach/artificial-intelligence-a-modern-approach.pdf) · [مجوز مخزن](books/artificial-intelligence-a-modern-approach/LICENSE)
 
-# هوش مصنوعی: رویکردی مدرن
+## فهرست فصل‌ها
 
-> **عنوان اصلی:** Artificial Intelligence: A Modern Approach  
-> **منبع:** Russell-Norvig-Artificial-Intelligence-4th-Global.pdf  
-> **تعداد صفحات:** 1166  
-> **ترجمه:** ترجمهٔ دقیق فارسی خط به خط به همراه تصاویر
-
----
+- [پیشگفتار](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/0-preface)
+- [فصل ۱ — مقدمه](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/1-chapter)
+- [فصل ۲ — عامل‌های هوشمند](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/2-chapter)
+- [فصل ۳ — حل مسئله با جستجو](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/3-chapter)
+- [فصل ۴ — جستجو در محیط‌های پیچیده](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/4-chapter)
+- [فصل ۵ — جستجوی رقابتی و بازی‌ها](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/5-chapter)
+- [فصل ۶ — مسئله‌های ارضای قیود](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/6-chapter)
+- [فصل ۷ — عامل‌های منطقی](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/7-chapter)
+- [فصل ۸ — منطق مرتبهٔ اول](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/8-chapter)
+- [فصل ۹ — استنتاج در منطق مرتبهٔ اول](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/9-chapter)
+- [فصل ۱۰ — بازنمایی دانش](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/10-chapter)
+- [فصل ۱۱ — برنامه‌ریزی خودکار](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/11-chapter)
+- [فصل ۱۲ — کمی کردن عدم قطعیت](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/12-chapter)
+- [فصل ۱۳ — استدلال احتمالاتی](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/13-chapter)
+- [فصل ۱۴ — استدلال احتمالاتی در طول زمان](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/14-chapter)
+- [فصل ۱۵ — برنامه‌نویسی احتمالاتی](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/15-chapter)
+- [فصل ۱۶ — تصمیم‌گیری ساده](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/16-chapter)
+- [فصل ۱۷ — تصمیم‌گیری پیچیده](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/17-chapter)
+- [فصل ۱۸ — تصمیم‌گیری چندعاملی](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/18-chapter)
+- [فصل ۱۹ — یادگیری از مثال‌ها](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/19-chapter)
+- [فصل ۲۰ — یادگیری مدل‌های احتمالاتی](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/20-chapter)
+- [فصل ۲۱ — یادگیری عمیق (Deep Learning)](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/21-chapter)
+- [فصل ۲۲ — یادگیری تقویتی (Reinforcement Learning)](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/22-chapter)
+- [فصل ۲۳ — پردازش زبان طبیعی (Natural Language Processing)](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/23-chapter)
+- [فصل ۲۴ — یادگیری عمیق برای زبان طبیعی (Deep Learning for Natural Language Processing)](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/24-chapter)
+- [فصل ۲۵ — بینایی رایانه‌ای (Computer Vision)](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/25-chapter)
+- [فصل ۲۶ — رباتیک (Robotics)](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/26-chapter)
+- [فصل ۲۷ — فلسفه، اخلاق و ایمنی هوش مصنوعی (Philosophy, Ethics, and Safety of AI)](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/27-chapter)
+- [فصل ۲۸ — آیندهٔ هوش مصنوعی (The Future of AI)](post.html?cat=books&slug=artificial-intelligence-a-modern-approach/28-chapter)

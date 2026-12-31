@@ -42,7 +42,7 @@ blog/books/<slug>/<slug>.pdf
 | ۷ | `Murphy-English-Grammar-in-Use-5th.pdf` | `english-grammar-in-use` | دستور زبان انگلیسی در استفاده (ویرایش پنجم) | ۳۹۳ | ۲۵۳۷ (۲۵۱۹ یکتا) | 🟨 استخراج کامل شد (۳۹۳ رندر صفحه + ۲۵۱۹ تصویر جاسازی‌شده = ۲۹۱۲ فایل)؛ صفحه‌های ۱–۸۲ (واحدهای ۱–۳۵) با پاسخ تمرین‌ها ثبت شده‌اند. تکمیل متن دوزبانهٔ واحدهای ۷–۹ باقی است |
 | ۸ | `Professional-English-in-Use-ICT.pdf` | `professional-english-in-use-ict` | انگلیسی حرفه‌ای در استفاده: ICT | ۱۱۴ | ۱۱۴ (اسکن صفحه) | 🟨 ترجمهٔ دوزبانهٔ کامل + ۱۲ تصویر ارجاع‌شده؛ در انتظار بازبینی نهایی و کنترل نمایش |
 | ۹ | `Rosen-Discrete-Mathematics-and-Its-Applications-8th.pdf` | `discrete-mathematics-and-its-applications` | ریاضیات گسسته و کاربردهای آن (ویرایش هشتم) | ۱۱۱۸ | ۱۶۹ | ⬜ در انتظار ترجمه |
-| ۱۰ | `Russell-Norvig-Artificial-Intelligence-4th-Global.pdf` | `artificial-intelligence-a-modern-approach` | هوش مصنوعی: رویکردی مدرن (ویرایش چهارم) | ۱۱۶۶ | ۱۰۳۶ | ⬜ در انتظار ترجمه |
+| ۱۰ | `Russell-Norvig-Artificial-Intelligence-4th-Global.pdf` | `artificial-intelligence-a-modern-approach` | هوش مصنوعی: رویکردی مدرن (ویرایش چهارم) | ۱۱۶۶ | ۱۰۳۶ | 🟨 ترجمهٔ علی رستمی، پیشگفتار و ۲۸ فصل، همراه با تصاویر و PDF فارسی. تطبیق با نسخهٔ Global و بازبینی آموزشی در انتظار |
 | ۱۱ | `Silberschatz-Operating-System-Concepts-10th.pdf` | `operating-system-concepts` | مفاهیم سیستم‌عامل (ویرایش دهم) | ۱۲۷۸ | ۲۲۴۰ | ⬜ در انتظار ترجمه |
 | ۱۲ | `Strang-Linear-Algebra-and-Its-Applications-4th.pdf` | `linear-algebra-and-its-applications` | جبر خطی و کاربردهای آن (ویرایش چهارم) | ۵۴۴ | ۶۱۴ | 🟨 ساختار و تصاویر آماده، ترجمه در جریان |
 | ۱۳ | `Walpole-Probability-and-Statistics.pdf` | `probability-and-statistics` | احتمال و آمار | ۸۱۲ | ۱ | ⬜ در انتظار ترجمه |
@@ -371,8 +371,8 @@ dotnet run --project tools/pdf-extract -- inventory "<pdf-dir>"
 - [ ] **✅ ترجمه به همراه تصویر**
 
 ### ۱۰. `artificial-intelligence-a-modern-approach` — هوش مصنوعی: رویکردی مدرن (راسل و نورویگ)
-- [ ] ساخت پوشه و فایل‌های متادیتا
-- [ ] ثبت `slug` در `blog/books/index.json`
+- [x] ساخت پوشه و فایل‌های متادیتا
+- [x] ثبت `slug` در `blog/books/index.json`
 - [ ] استخراج همهٔ تصاویر (رندر ۱۱۶۶ صفحه + تصاویر جاسازی‌شده)
 - [ ] ترجمهٔ دقیق خط به خط همهٔ ۱۱۶۶ صفحه در `<slug>.md` به همراه لینک تصاویر
 - [ ] بازبینی آموزشی همهٔ فصل‌ها طبق بخش ۵، شامل توضیح مفهومی، مثال، نکتهٔ کنکوری و خودسنجی
